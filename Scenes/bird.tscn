@@ -1,0 +1,40 @@
+[gd_scene load_steps=6 format=3 uid="uid://bhqu3rd0aep72"]
+
+[ext_resource type="Script" uid="uid://bcj3g6xu0cu8y" path="res://Scripts/bird.gd" id="1_i8bdw"]
+
+[sub_resource type="SphereMesh" id="SphereMesh_mcegt"]
+radius = 6.0
+height = 12.0
+radial_segments = 4
+
+[sub_resource type="PrismMesh" id="PrismMesh_i8bdw"]
+size = Vector3(10, 3, 1)
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_i8bdw"]
+radius = 6.0
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_mcegt"]
+radius = 6.0
+
+[node name="Bird" type="CharacterBody2D"]
+script = ExtResource("1_i8bdw")
+
+[node name="Body" type="Node2D" parent="."]
+
+[node name="Mesh_Body" type="MeshInstance2D" parent="Body"]
+mesh = SubResource("SphereMesh_mcegt")
+
+[node name="Mesh_Beak" type="MeshInstance2D" parent="Body"]
+position = Vector2(5, 1)
+mesh = SubResource("PrismMesh_i8bdw")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("CircleShape2D_i8bdw")
+disabled = true
+
+[node name="Area2D" type="Area2D" parent="."]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D"]
+shape = SubResource("CircleShape2D_mcegt")
+
+[connection signal="body_entered" from="Area2D" to="." method="_on_area_2d_body_entered"]

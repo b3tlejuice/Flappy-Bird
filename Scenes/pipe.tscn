@@ -1,0 +1,36 @@
+[gd_scene load_steps=6 format=3 uid="uid://c8ew78e5x2tts"]
+
+[ext_resource type="Script" uid="uid://b87angd8xqun0" path="res://Scripts/pipe.gd" id="1_n21g0"]
+
+[sub_resource type="QuadMesh" id="QuadMesh_3ygci"]
+resource_local_to_scene = true
+size = Vector2(22.5, 12.5)
+
+[sub_resource type="QuadMesh" id="QuadMesh_n21g0"]
+resource_local_to_scene = true
+size = Vector2(20, 40)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_hnit7"]
+resource_local_to_scene = true
+size = Vector2(22.5, 12.5)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_p1buf"]
+resource_local_to_scene = true
+size = Vector2(20, 40)
+
+[node name="Pipe" type="CharacterBody2D"]
+motion_mode = 1
+platform_on_leave = 2
+script = ExtResource("1_n21g0")
+
+[node name="Mesh_Head" type="MeshInstance2D" parent="."]
+mesh = SubResource("QuadMesh_3ygci")
+
+[node name="Mesh_Body" type="MeshInstance2D" parent="."]
+mesh = SubResource("QuadMesh_n21g0")
+
+[node name="CollisionShape_Head" type="CollisionShape2D" parent="."]
+shape = SubResource("RectangleShape2D_hnit7")
+
+[node name="CollisionShape_Body" type="CollisionShape2D" parent="."]
+shape = SubResource("RectangleShape2D_p1buf")

@@ -1,0 +1,75 @@
+[gd_scene load_steps=8 format=3 uid="uid://qcw0dujypcji"]
+
+[ext_resource type="Script" uid="uid://dos1ghy5sog88" path="res://Scripts/map.gd" id="1_ci6au"]
+[ext_resource type="PackedScene" uid="uid://bhqu3rd0aep72" path="res://Scenes/bird.tscn" id="2_26yhd"]
+
+[sub_resource type="WorldBoundaryShape2D" id="WorldBoundaryShape2D_26yhd"]
+normal = Vector2(0, 1)
+
+[sub_resource type="WorldBoundaryShape2D" id="WorldBoundaryShape2D_p3ir5"]
+
+[sub_resource type="WorldBoundaryShape2D" id="WorldBoundaryShape2D_ci6au"]
+resource_local_to_scene = true
+normal = Vector2(1, 0)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_1rerr"]
+bg_color = Color(0, 0, 0, 1)
+corner_detail = 4
+
+[sub_resource type="Theme" id="Theme_26yhd"]
+Label/styles/normal = SubResource("StyleBoxFlat_1rerr")
+
+[node name="Map" type="Node2D"]
+process_mode = 1
+script = ExtResource("1_ci6au")
+
+[node name="Spawnpoint" type="Marker2D" parent="."]
+position = Vector2(320, 0)
+gizmo_extents = 20.0
+
+[node name="Walls" type="Node2D" parent="."]
+
+[node name="Top" type="StaticBody2D" parent="Walls"]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Walls/Top"]
+shape = SubResource("WorldBoundaryShape2D_26yhd")
+
+[node name="Bot" type="StaticBody2D" parent="Walls"]
+position = Vector2(0, 180)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Walls/Bot"]
+shape = SubResource("WorldBoundaryShape2D_p3ir5")
+
+[node name="Trigger" type="Area2D" parent="."]
+position = Vector2(230, 90)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Trigger"]
+shape = SubResource("WorldBoundaryShape2D_ci6au")
+
+[node name="Cleaner" type="Area2D" parent="."]
+position = Vector2(-70, 90)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Cleaner"]
+shape = SubResource("WorldBoundaryShape2D_ci6au")
+
+[node name="Scorer" type="Area2D" parent="."]
+position = Vector2(60, 90)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Scorer"]
+shape = SubResource("WorldBoundaryShape2D_ci6au")
+
+[node name="Score" type="Label" parent="."]
+visible = false
+z_index = 10
+offset_right = 69.0
+offset_bottom = 16.0
+theme = SubResource("Theme_26yhd")
+text = "Score : 0"
+
+[node name="Bird" parent="." instance=ExtResource("2_26yhd")]
+position = Vector2(60, 60)
+
+[connection signal="body_entered" from="Trigger" to="." method="_on_trigger_body_entered"]
+[connection signal="body_entered" from="Cleaner" to="." method="_on_cleaner_body_entered"]
+[connection signal="body_entered" from="Scorer" to="." method="_on_scorer_body_entered"]
+[connection signal="smashed" from="Bird" to="." method="_on_bird_smashed"]

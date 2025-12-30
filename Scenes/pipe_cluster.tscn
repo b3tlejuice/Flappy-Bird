@@ -1,0 +1,19 @@
+[gd_scene load_steps=3 format=3 uid="uid://bos6maenov076"]
+
+[ext_resource type="Script" uid="uid://by3e2xre5eihb" path="res://Scripts/pipe_cluster.gd" id="1_u8m0s"]
+[ext_resource type="PackedScene" uid="uid://c8ew78e5x2tts" path="res://Scenes/pipe.tscn" id="1_w8v2r"]
+
+[node name="PipeCluster" type="Node2D"]
+script = ExtResource("1_u8m0s")
+
+[node name="Pipes" type="Node2D" parent="."]
+
+[node name="Top" parent="Pipes" instance=ExtResource("1_w8v2r")]
+pipe_length = 100
+reversed = true
+moving = true
+listen_spawner_call = true
+
+[node name="Bot" parent="Pipes" instance=ExtResource("1_w8v2r")]
+position = Vector2(0, 180)
+moving = true
